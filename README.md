@@ -5,7 +5,7 @@
 
 **An open-hardware digital storage oscilloscope built around the Raspberry Pi RP2350 and a high-speed parallel ADC.**
 
-![Status](https://img.shields.io/badge/status-planning-f97316?style=flat-square&labelColor=0f172a) [![CI](https://img.shields.io/github/actions/workflow/status/JacksonFergusonDev/oscilloscope-v2/ci.yml?branch=main&style=flat-square&labelColor=0f172a)](https://github.com/JacksonFergusonDev/oscilloscope-v2/actions/workflows/ci.yml) ![MCU](https://img.shields.io/badge/MCU-RP2350-f97316?style=flat-square&labelColor=0f172a&logo=raspberrypi&logoColor=white) ![Firmware](https://img.shields.io/badge/firmware-C%2B%2B-f97316?style=flat-square&labelColor=0f172a&logo=cplusplus&logoColor=white) [![License](https://img.shields.io/badge/license-GPLv3%20%2F%20CERN--OHL--S-f97316?style=flat-square&labelColor=0f172a)](#license)
+![Status](https://img.shields.io/badge/status-planning-f97316?style=flat-square&labelColor=0f172a) [![CI](https://img.shields.io/github/actions/workflow/status/JacksonFergusonDev/rp2350-oscilloscope/ci.yml?branch=main&style=flat-square&labelColor=0f172a)](https://github.com/JacksonFergusonDev/rp2350-oscilloscope/actions/workflows/ci.yml) ![MCU](https://img.shields.io/badge/MCU-RP2350-f97316?style=flat-square&labelColor=0f172a&logo=raspberrypi&logoColor=white) ![Firmware](https://img.shields.io/badge/firmware-C%2B%2B-f97316?style=flat-square&labelColor=0f172a&logo=cplusplus&logoColor=white) [![License](https://img.shields.io/badge/license-GPLv3%20%2F%20CERN--OHL--S-f97316?style=flat-square&labelColor=0f172a)](#license)
 
 | [Overview](#overview) | [Hardware](#hardware) | [Engineering notes](engineering/README.md) | [Development](#development) |
 
@@ -51,7 +51,7 @@ This is open source hardware and software, and it stays open: anyone may use, st
 | Hardware design files (schematics, PCB layout, enclosure drawings) | [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt) |
 | Documentation, engineering notes and photos | [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt) |
 
-Source location for the hardware design, as CERN-OHL-S-2.0 asks: <https://github.com/JacksonFergusonDev/oscilloscope-v2>
+Source location for the hardware design, as CERN-OHL-S-2.0 asks: <https://github.com/JacksonFergusonDev/rp2350-oscilloscope>
 
 ## Acknowledgements
 

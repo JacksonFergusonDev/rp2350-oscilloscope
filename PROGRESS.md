@@ -34,5 +34,4 @@ After that: analog front end simulation, schematic, layout and the PCBWay order 
 ## Unresolved
 
 - **ADC candidates** (step 2). Recommended starting point: the TI ADS830 and ADI AD9283, checked against their datasheets and stock, since the AD9280 and TLC5510 in the original plan top out below 60 MSPS.
-- **GitHub repository name.** The folder is now `rp2350-oscilloscope`, but the GitHub repository is still `oscilloscope-v2`. Recommended: rename it on GitHub to match, then update `origin`.
 - **USB streaming to a host** as well as the built-in display. Recommended: yes, since it makes phase 1 testing easier and reuses the Systems Audio Lab analysis tooling.
