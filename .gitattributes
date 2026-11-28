@@ -1,0 +1,7 @@
+*.c text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+*.pio text eol=lf
+*.sh text eol=lf
+*.kicad_* text eol=lf

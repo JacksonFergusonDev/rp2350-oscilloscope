@@ -1,0 +1,12 @@
+.DS_Store
+# Firmware build output
+/build/
+/firmware/build/
+# Python scripts
+/scripts/.venv/
+/scripts/**/__pycache__/
+# KiCad backups and local state
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
