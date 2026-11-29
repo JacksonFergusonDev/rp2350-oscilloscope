@@ -5,6 +5,9 @@
 # Python scripts
 /scripts/.venv/
 /scripts/**/__pycache__/
+/scripts/.mypy_cache/
+/scripts/.pytest_cache/
+/scripts/.ruff_cache/
 # KiCad backups and local state
 *-backups/
 *.kicad_prl

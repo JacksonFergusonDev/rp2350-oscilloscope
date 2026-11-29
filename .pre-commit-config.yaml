@@ -68,6 +68,24 @@ repos:
         pass_filenames: false
         stages: [pre-push]
 
+  # Firmware: format the C++ and run the portable core's host tests.
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v23.1.5
+    hooks:
+      - id: clang-format
+        types_or: [c++, c]
+        files: ^firmware/
+
+  - repo: local
+    hooks:
+      - id: firmware-host-tests
+        name: firmware host tests
+        entry: bash -c 'cmake -S firmware/tests -B build/host-tests >/dev/null && cmake --build build/host-tests -j >/dev/null && ctest --test-dir build/host-tests --output-on-failure'
+        language: system
+        files: ^firmware/(core|tests)/
+        pass_filenames: false
+        stages: [pre-push]
+
   # Markdown and GitHub Actions
   - repo: https://github.com/rvben/rumdl-pre-commit
     rev: v0.3.2

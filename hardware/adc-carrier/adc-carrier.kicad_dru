@@ -1,0 +1,6 @@
+(version 1)
+# SPDX-License-Identifier: CERN-OHL-S-2.0
+# Edge-mount SMA connectors put their pads on the board edge by design.
+(rule "SMA edge pads"
+	(constraint edge_clearance (min 0mm))
+	(condition "A.memberOfFootprint('J*')"))
