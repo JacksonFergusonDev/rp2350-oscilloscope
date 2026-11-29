@@ -1,0 +1,41 @@
+; SPDX-License-Identifier: GPL-3.0-or-later
+;
+; ADC bus capture. The PIO drives the ADC clock on its side-set pin and
+; samples the parallel bus once per clock period, two PIO cycles per sample,
+; so the top sample rate is the PIO clock / 2 (100 MSPS at 200 MHz).
+;
+; The ADC clock is low during the `in` cycle and high during the next. Which
+; ADC clock phase the bus is stable in depends on the ADC's output delay and
+; the GPIO input synchroniser; see engineering/decisions/clocking.md.
+;
+; Configure autopush at 32 bits with the shift direction right, so the first
+; sample of each word lands in its lowest bits and the buffer reads in time
+; order as little-endian samples.
+
+.program adc_capture_8
+.side_set 1
+.wrap_target
+    in pins, 8      side 0
+    nop             side 1
+.wrap
+
+; 10-bit bus: each sample is padded to 16 bits (value in bits 9:0), two
+; samples per 32-bit word. Still two PIO cycles per sample.
+.program adc_capture_10
+.side_set 1
+.wrap_target
+    in pins, 10     side 0
+    in null, 6      side 1
+.wrap
+
+; Test pattern for checking capture without an ADC: a counter that steps down
+; by one every two PIO cycles, driven onto the OUT pins. Run it on the same
+; PIO clock as the capture program and start both together, and the capture
+; must read an unbroken decrementing sequence. Any break is a dropped or
+; corrupted sample.
+.program test_pattern
+.wrap_target
+top:
+    mov pins, x
+    jmp x--, top
+.wrap
