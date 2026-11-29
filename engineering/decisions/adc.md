@@ -2,7 +2,7 @@
 
 > **Currency:** this project uses **CAD**. Prices marked **US$** came from USD sources; CAD figures assume about C$1.40 per US$1.
 
-Status: **PROPOSED 2026-11-28: ADI AD9283BRSZ-100**, with the TI ADC08100 as the stocked fallback. It becomes the decision once PCBWay confirms they can source the AD9283 for Rev A and the dev board captures with it (steps 4 to 6 of [PROGRESS.md](../../PROGRESS.md)).
+Status: **PROPOSED 2026-11-28: ADI AD9283BRSZ-100**, with the TI ADC08100 as the stocked fallback. The maintainer chose it for the dev board on 2026-11-28. It becomes the Rev A decision once PCBWay confirms they can source it and the dev board captures with it (steps 4 to 6 of [PROGRESS.md](../../PROGRESS.md)).
 
 ## What the design needs
 
