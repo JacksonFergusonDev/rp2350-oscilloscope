@@ -23,8 +23,8 @@ Nothing has been built or measured. Every number in the docs is calculated or fr
 ## Plan to dev-board validation
 
 1. ~~**Set up the repository.**~~ Done 2026-11-27, following the [RP2350 digital pedal](https://github.com/JacksonFergusonDev/rp2350-digital-pedal).
-2. **Choose the ADC** (current). Compare 8- and 10-bit parallel ADCs at 60 to 120 MSPS on speed, input range, supply, price and PCBWay or LCSC stock, and pick one that also has a breakout or evaluation board. Record it in `engineering/decisions/adc.md`.
-3. **Choose the clocking scheme.** PIO drives the ADC clock, or both run from a shared oscillator. Work out the PIO loop and the top sample rate for each, and record it.
+2. **Choose the ADC** (current). Compare 8- and 10-bit parallel ADCs at 60 to 120 MSPS on speed, input range, supply, price and stock through PCBWay assembly (the fab sponsor), and pick one that also has a breakout or evaluation board. Record it in `engineering/decisions/adc.md`.
+3. **Choose the clocking scheme.** PIO drives the ADC clock, or both run from a shared oscillator. Work out the PIO loop, the top sample rate and the clock jitter for each (the budget is about 34 ps for 8 bits at 15 MHz), and record it.
 4. **Buy the dev-board parts** (your call, spends money): a Pico 2, the ADC board, and anything the signal source needs.
 5. **Firmware skeleton.** `firmware/` on the Pico SDK with CMake and a CI build; PIO capture into a DMA ring buffer; dump a capture over USB.
 6. **Measure.** Capture known sine and square waves from a signal generator, check for dropped samples and the real sample rate, and record the results with the setup used.

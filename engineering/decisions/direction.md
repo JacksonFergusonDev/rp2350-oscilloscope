@@ -1,6 +1,6 @@
 # Project Direction
 
-Status: **PROPOSED 2026-09-17**, from the original project plan. Moved into this record on 2026-11-27 with a review of the numbers. Nothing here is settled until the ADC and clocking decisions below are made; each will get its own record.
+Status: **PROPOSED 2026-09-17**, from the original project plan. Moved into this record on 2026-11-27 with a review of the numbers, and revised on 2026-11-28 for the clock jitter budget, the ADC bus width and the fab choice. Nothing here is settled until the ADC and clocking decisions below are made; each will get its own record.
 
 ## What the design needs
 
@@ -8,7 +8,7 @@ A compact digital storage oscilloscope (DSO) that matches or beats vintage entry
 
 - **Usable bandwidth:** about 10 to 15 MHz single-shot, and 25 MHz or more on repetitive waveforms through equivalent-time sampling.
 - **No FPGA.** The RP2350's PIO, DMA and an overclocked core do the capture, which keeps the toolchain to one chip and the Pico SDK.
-- **Turnkey PCBA** on a 4-layer board, fabricated and assembled by PCBWay.
+- **Turnkey PCBA** on a 4-layer board, fabricated and assembled by PCBWay, who sponsor the project. The original plan also allowed JLCPCB; the sponsorship settles it on PCBWay, so part availability means stock through PCBWay's assembly service.
 - **Open hardware**, like the [RP2350 digital pedal](https://github.com/JacksonFergusonDev/rp2350-digital-pedal).
 
 This is the second scope. The first, in [Systems Audio Lab](https://github.com/JacksonFergusonDev/systems-audio-lab), was an RP2040 USB scope using the on-chip ADC at 97.69 kSps. This one needs an external ADC about a thousand times faster.
@@ -20,11 +20,11 @@ This is the second scope. The first, in [Systems Audio Lab](https://github.com/J
 - **MCU:** Raspberry Pi RP2350, overclocked to about 240 MHz with a small core-voltage increase.
 - **Capture:** a PIO state machine reads the ADC's parallel bus with no CPU involvement, and DMA moves the words into SRAM.
 - **Buffer:** 256 KiB of the 520 KB SRAM held for captures.
-- **Clocking:** one low-jitter oscillator (under 1 ps phase jitter) as the master clock, so the ADC and MCU never drift against each other.
+- **Clocking:** one master clock for the ADC and MCU, so they never drift against each other. The ADC sample clock needs about 34 ps RMS jitter or less (see the review below). The original plan asked for under 1 ps, far tighter than 8 bits needs, and that would have ruled out a PIO-generated clock before it was evaluated.
 
 ### Data acquisition
 
-- **ADC:** an 8- or 10-bit pipelined ADC with a parallel CMOS output, on 8 consecutive GPIOs.
+- **ADC:** an 8- or 10-bit pipelined ADC with a parallel CMOS output, on 8 or 10 consecutive GPIOs. The buffer and DMA numbers below assume 8-bit samples. A 10-bit part needs 2 more pins and at least 16 bits per stored sample (or 3 samples packed per 32-bit word), which halves the capture window and doubles the DMA load at the same sample rate.
 - **Target sample rate:** 60 to 120 MSPS or more.
 
 ### Analog front end
@@ -62,11 +62,13 @@ All calculated; nothing has been built.
 | Capture window | 256 KiB is 262,144 eight-bit samples: 4.4 ms at 60 MSPS, 2.2 ms at 120 MSPS. The plan's "1 to 2 ms" is a little pessimistic |
 | PIO rate | Each PIO instruction takes one system clock. If the PIO also drives the ADC clock (a 2-instruction loop with a side-set clock pin), 240 MHz gives 120 MSPS. If the PIO instead waits on an external clock edge, the loop needs at least 3 instructions, so 80 MSPS at 240 MHz. To check against the RP2350 datasheet's PIO chapter |
 | DMA bandwidth | 120 MSPS at 8 bits is 120 MB/s, or 30 million 32-bit transfers a second, well inside one DMA channel at 240 MHz. To confirm against the datasheet's bus fabric section |
+| Sample clock jitter | Jitter noise equals an ideal 8-bit ADC's quantisation noise (SNR 6.02 × 8 + 1.76 = 49.9 dB) when t_j = 1 / (2π · f_in · 10^(49.9/20)). At f_in = 15 MHz that is 1 / (2π · 15 MHz · 313) ≈ 34 ps RMS. Aim below that for margin; a 10-bit ADC needs about 4 times less (≈ 8.5 ps) |
 
 ## Problems found
 
 - **The named ADCs are too slow.** From memory, the AD9280 tops out at 32 MSPS and the TLC5510 at 20 MSPS, below the 60 MSPS floor. Candidates to check against their datasheets include the TI ADS830 (8-bit, 60 MSPS) and the ADI AD9283 (8-bit, up to 100 MSPS). Availability at PCBWay and LCSC matters as much as speed.
-- **Who drives the ADC clock** decides the top PIO rate (see the table). Clocking the RP2350 from the master oscillator and letting PIO generate the ADC clock may beat sharing an external clock.
+- **Who drives the ADC clock** decides the top PIO rate (see the table). Clocking the RP2350 from the master oscillator and letting PIO generate the ADC clock may beat sharing an external clock. That only works if the RP2350 PLL and a GPIO output keep the ADC clock inside the jitter budget (see the table), and if a GPIO can drive a clean 120 MHz clock into the ADC's input capacitance. Both need checking against the RP2350 datasheet's PLL and GPIO electrical sections.
+- **Bus timing at the RP2350 input.** Each GPIO input passes a 2-cycle synchroniser by default. Capture has to sample inside the ADC's data-valid window after that delay, or bypass the synchroniser for the bus pins (the RP2350 datasheet's PIO input synchroniser bypass register). This sets how the PIO capture edge is placed relative to the ADC clock.
 - **Front-end bandwidth.** A 15 MHz buffer that handles ±10 V and stays flat with a 10× probe is the hardest analog part of the project. It needs simulation before any part is chosen.
 
 ## Development phases
@@ -80,5 +82,6 @@ All calculated; nothing has been built.
 ## Open items
 
 - Choose the ADC (its own record).
-- Choose the clocking scheme (its own record).
+- Choose the clocking scheme (its own record), including the clock jitter against the 34 ps budget, the GPIO clock output at 120 MHz, and the input synchroniser and data-valid timing.
+- Settle 8-bit or 10-bit with the ADC choice, since it changes the pin count, capture window and DMA load.
 - Decide whether to stream captures over USB to a host, as the first scope did, alongside the built-in display.
