@@ -34,6 +34,6 @@ A 66 × 58 mm, 4-layer carrier. The Pico 2 plugs into two 1 × 20 female headers
 ## Open items
 
 - Review the schematic and layout in the KiCad editor, especially the SMA footprint against the chosen connector, the Pico 2 footprint orientation (USB toward the top edge), and the silkscreen.
-- Choose MPNs (and LCSC numbers) for the passives, the SMA connectors and the female headers before ordering. The BOM lists the parts with MPNs so far.
+- Confirm the BOM MPNs with PCBWay when quoting. Every fitted part has one (Murata and Samsung capacitors, Yageo 1% resistors, Nexperia BAT54S, Amphenol 132289 SMA for 1.6 mm boards), and these are common parts PCBWay can swap for equivalents. The 100 nF AC-coupling capacitor (C9) is X7R rather than C0G, since 100 nF C0G in 0603 is scarce and the 1 Vp-p input barely biases it.
 - Order the board from PCBWay. That's the maintainer's call.
 - Firmware: add a wait-on-clock capture mode if the external clock option is used. (GP11 is already driven low at boot.)

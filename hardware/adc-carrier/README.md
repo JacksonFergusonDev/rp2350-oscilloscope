@@ -13,7 +13,7 @@ This is a **draft**. It was generated from the engineering notes, it passes ERC 
 | `adc-carrier.kicad_dru` | Custom rule exempting the edge-mount SMA pads from edge clearance |
 | `adc-carrier-bom.csv` | BOM exported from the schematic, with DNP options marked |
 
-Also buy two 1 × 20 female 2.54 mm headers for the carrier and two male headers for the Pico 2; they aren't in the BOM.
+Every part in the BOM has an MPN. Also buy two 1 × 20 female 2.54 mm headers for the carrier (for example Sullins PPPC201LFBN-RC) and either a Pico 2 H, which comes with headers fitted, or two male headers for a plain Pico 2. The headers aren't in the BOM because the Pico footprint already carries their holes.
 
 ## Connections
 
@@ -42,4 +42,4 @@ kicad-cli sch erc --severity-all hardware/adc-carrier/adc-carrier.kicad_sch
 kicad-cli pcb drc --schematic-parity --severity-all hardware/adc-carrier/adc-carrier.kicad_pcb
 ```
 
-Both report no violations. Still to do: the editor review, and MPNs for the passives and connectors.
+Both report no violations. Still to do: the review in the editor.
