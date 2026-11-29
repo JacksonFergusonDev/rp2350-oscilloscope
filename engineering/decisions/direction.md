@@ -20,12 +20,12 @@ This is the second scope. The first, in [Systems Audio Lab](https://github.com/J
 - **MCU:** Raspberry Pi RP2350, overclocked to about 240 MHz with a small core-voltage increase.
 - **Capture:** a PIO state machine reads the ADC's parallel bus with no CPU involvement, and DMA moves the words into SRAM.
 - **Buffer:** 256 KiB of the 520 KB SRAM held for captures.
-- **Clocking:** one master clock for the ADC and MCU, so they never drift against each other. The ADC sample clock needs about 34 ps RMS jitter or less (see the review below). The original plan asked for under 1 ps, far tighter than 8 bits needs, and that would have ruled out a PIO-generated clock before it was evaluated.
+- **Clocking:** one master clock for the ADC and MCU, so they never drift against each other. The [clocking record](clocking.md) proposes the scheme: PIO drives the ADC clock on the dev board, with an external oscillator option on the PCB. The ADC sample clock needs about 34 ps RMS jitter or less (see the review below). The original plan asked for under 1 ps, far tighter than 8 bits needs, and that would have ruled out a PIO-generated clock before it was evaluated.
 
 ### Data acquisition
 
 - **ADC:** an 8- or 10-bit pipelined ADC with a parallel CMOS output, on 8 or 10 consecutive GPIOs. The buffer and DMA numbers below assume 8-bit samples. A 10-bit part needs 2 more pins and at least 16 bits per stored sample (or 3 samples packed per 32-bit word), which halves the capture window and doubles the DMA load at the same sample rate.
-- **Target sample rate:** 60 to 120 MSPS or more.
+- **Target sample rate:** 60 to 120 MSPS or more. The [clocking record](clocking.md) sets 100 MSPS at a 200 MHz system clock as the target.
 
 ### Analog front end
 
@@ -66,7 +66,7 @@ All calculated; nothing has been built.
 
 ## Problems found
 
-- **The named ADCs are too slow.** From memory, the AD9280 tops out at 32 MSPS and the TLC5510 at 20 MSPS, below the 60 MSPS floor. Candidates to check against their datasheets include the TI ADS830 (8-bit, 60 MSPS) and the ADI AD9283 (8-bit, up to 100 MSPS). Availability at PCBWay and LCSC matters as much as speed.
+- **The named ADCs are too slow.** The [ADC record](adc.md) confirms it from the datasheets and replaces them. From memory, the AD9280 tops out at 32 MSPS and the TLC5510 at 20 MSPS, below the 60 MSPS floor. Candidates to check against their datasheets include the TI ADS830 (8-bit, 60 MSPS) and the ADI AD9283 (8-bit, up to 100 MSPS). Availability at PCBWay and LCSC matters as much as speed.
 - **Who drives the ADC clock** decides the top PIO rate (see the table). Clocking the RP2350 from the master oscillator and letting PIO generate the ADC clock may beat sharing an external clock. That only works if the RP2350 PLL and a GPIO output keep the ADC clock inside the jitter budget (see the table), and if a GPIO can drive a clean 120 MHz clock into the ADC's input capacitance. Both need checking against the RP2350 datasheet's PLL and GPIO electrical sections.
 - **Bus timing at the RP2350 input.** Each GPIO input passes a 2-cycle synchroniser by default. Capture has to sample inside the ADC's data-valid window after that delay, or bypass the synchroniser for the bus pins (the RP2350 datasheet's PIO input synchroniser bypass register). This sets how the PIO capture edge is placed relative to the ADC clock.
 - **Front-end bandwidth.** A 15 MHz buffer that handles ±10 V and stays flat with a 10× probe is the hardest analog part of the project. It needs simulation before any part is chosen.
@@ -81,7 +81,7 @@ All calculated; nothing has been built.
 
 ## Open items
 
-- Choose the ADC (its own record).
-- Choose the clocking scheme (its own record), including the clock jitter against the 34 ps budget, the GPIO clock output at 120 MHz, and the input synchroniser and data-valid timing.
-- Settle 8-bit or 10-bit with the ADC choice, since it changes the pin count, capture window and DMA load.
+- ~~Choose the ADC (its own record).~~ Proposed in the [ADC record](adc.md): the AD9283BRSZ-100.
+- ~~Choose the clocking scheme (its own record).~~ Proposed in the [clocking record](clocking.md); the dev-board jitter measurement settles it.
+- ~~Settle 8-bit or 10-bit.~~ 8-bit, with the [ADC record](adc.md).
 - Decide whether to stream captures over USB to a host, as the first scope did, alongside the built-in display.

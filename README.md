@@ -16,7 +16,7 @@
 
 A pocket digital scope that aims to match a classic 10 MHz bench scope, without an FPGA. The RP2350's PIO and DMA stream samples from an external ADC straight into memory, and the second core draws the trace.
 
-It's the second scope in the series. The first, in [Systems Audio Lab](https://github.com/JacksonFergusonDev/systems-audio-lab), used the RP2040's built-in ADC at about 100 kSps. This one targets 60 to 120 MSPS.
+It's the second scope in the series. The first, in [Systems Audio Lab](https://github.com/JacksonFergusonDev/systems-audio-lab), used the RP2040's built-in ADC at about 100 kSps. This one targets 100 MSPS.
 
 The project is in planning. See [PROGRESS.md](PROGRESS.md) for where things stand.
 
@@ -24,8 +24,8 @@ The project is in planning. See [PROGRESS.md](PROGRESS.md) for where things stan
 
 These are the proposed targets from the [project direction](engineering/decisions/direction.md); none are measured.
 
-- **MCU:** Raspberry Pi RP2350, overclocked to about 240 MHz.
-- **Capture:** an 8- or 10-bit parallel ADC at 60 to 120 MSPS, read by PIO into a 256 KiB DMA ring buffer.
+- **MCU:** Raspberry Pi RP2350, overclocked to 200 MHz.
+- **Capture:** an 8-bit parallel ADC (proposed: the [AD9283](engineering/decisions/adc.md)) at 100 MSPS, read by PIO into a 256 KiB DMA buffer.
 - **Bandwidth:** about 10 to 15 MHz single-shot.
 - **Input:** BNC, AC or DC coupled, 1 MΩ for standard 10× probes, ±10 V.
 - **Controls:** 2.8" to 3.5" IPS LCD and two rotary encoders.
@@ -39,7 +39,7 @@ Install [prek](https://github.com/j178/prek) and [just](https://github.com/casey
 prek install
 ```
 
-`just` lists the available commands. Firmware build instructions arrive with the firmware.
+`just` lists the available commands. See [firmware/README.md](firmware/README.md) to build and flash the firmware, and [scripts/README.md](scripts/README.md) for the `scope-capture` host tool.
 
 ## License
 
