@@ -32,12 +32,13 @@ The pre-push hook runs them whenever `core/` or `tests/` changes.
 
 ## Dev-board wiring
 
-The provisional pin map is in `app/board.hpp`; the [clocking record](../engineering/decisions/clocking.md) explains the clock scheme.
+The provisional pin map is in `app/board.hpp` and matches the [AD9283 carrier](../hardware/adc-carrier/README.md); the [clocking record](../engineering/decisions/clocking.md) explains the clock scheme.
 
 | Signal | Pico 2 GPIO |
 |---|---|
 | ADC D0 to D7 (D8, D9 for a 10-bit ADC) | GP0 to GP7 (GP8, GP9) |
 | ADC clock out | GP10 |
+| ADC power-down (driven low) | GP11 |
 | Test pattern (leave unconnected) | GP12 to GP19 |
 
 The system clock runs at 200 MHz with the core at 1.15 V, an overclock that gives 100 MSPS.

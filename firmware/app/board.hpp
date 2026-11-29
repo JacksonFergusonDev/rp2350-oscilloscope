@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Phase 1 dev-board wiring and clock setup: a Pico 2 wired to an ADC
-// breakout. Provisional until the ADC and clocking records settle the pin map.
+// Phase 1 dev-board wiring and clock setup: a Pico 2 on the AD9283 carrier
+// (hardware/adc-carrier). Provisional until Rev A settles the pin map.
 #pragma once
 
 #include <cstdint>
@@ -9,8 +9,9 @@
 namespace board {
 
 // ADC data bus D0 upward on consecutive GPIOs (PIO `in` reads a contiguous run).
-inline constexpr unsigned kBusBasePin = 0;    // GP0..GP7 (GP0..GP9 for a 10-bit ADC)
-inline constexpr unsigned kAdcClockPin = 10;  // PIO side-set output to the ADC clock input
+inline constexpr unsigned kBusBasePin = 0;        // GP0..GP7 (GP0..GP9 for a 10-bit ADC)
+inline constexpr unsigned kAdcClockPin = 10;      // PIO side-set output to the ADC clock input
+inline constexpr unsigned kAdcPowerDownPin = 11;  // high tri-states the ADC outputs
 
 // Test pattern output, read back by the capture program in place of the ADC
 // bus. Leave these pins unconnected: the pattern drives them.

@@ -109,6 +109,11 @@ void init(std::uint32_t sys_clock_hz) {
   idle_dma = dma_claim_unused_channel(true);
   capture_dma = dma_claim_unused_channel(true);
 
+  // Keep the ADC powered up (the carrier also pulls PWRDWN low).
+  gpio_init(board::kAdcPowerDownPin);
+  gpio_put(board::kAdcPowerDownPin, false);
+  gpio_set_dir(board::kAdcPowerDownPin, GPIO_OUT);
+
   // ADC bus: PIO inputs with no pulls, so the ADC drives them unloaded.
   for (unsigned i = 0; i < board::kAdcBits; ++i) {
     pio_gpio_init(pio, board::kBusBasePin + i);
